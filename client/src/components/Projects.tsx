@@ -11,12 +11,12 @@ export function Projects() {
       description: "Developed and deployed a comprehensive financial services website offering loans, investments, insurance, and payment solutions. Features modern responsive design, secure architecture, and user-friendly interface for financial transactions.",
       image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
       technologies: ["React", "TypeScript", "Node.js", "Financial APIs", "Security", "Responsive Design"],
-      period: "2024 – Deployed",
+      period: "Aug 15 – Aug 26, 2024",
       highlights: [
+        "11-day development cycle",
         "Live production deployment",
         "Secure financial transactions",
-        "Modern responsive design",
-        "Comprehensive service offerings"
+        "Modern responsive design"
       ],
       gradient: "from-emerald-500 to-teal-500",
       liveUrl: "https://www.birlacaps.in/"
