@@ -6,6 +6,22 @@ import { Button } from '@/components/ui/button';
 export function Projects() {
   const projects = [
     {
+      title: "Birla Capital & Financial Services",
+      subtitle: "Financial Services Platform",
+      description: "Developed and deployed a comprehensive financial services website offering loans, investments, insurance, and payment solutions. Features modern responsive design, secure architecture, and user-friendly interface for financial transactions.",
+      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+      technologies: ["React", "TypeScript", "Node.js", "Financial APIs", "Security", "Responsive Design"],
+      period: "2024 – Deployed",
+      highlights: [
+        "Live production deployment",
+        "Secure financial transactions",
+        "Modern responsive design",
+        "Comprehensive service offerings"
+      ],
+      gradient: "from-emerald-500 to-teal-500",
+      liveUrl: "https://www.birlacaps.in/"
+    },
+    {
       title: "AI Knowledge Hub",
       subtitle: "Multimodal Intelligence Platform",
       description: "Built a unified, multimodal AI platform integrating documents, videos, audio, and data for collaborative discovery, analysis, and automation with LLM-powered chat, RAG pipelines, and agent-driven workflows.",
@@ -154,14 +170,26 @@ export function Projects() {
 
                   {/* Action Buttons */}
                   <div className="flex gap-3">
-                    <Button
-                      className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white border-none"
-                      size="sm"
-                      data-testid={`button-view-project-${index}`}
-                    >
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      View Details
-                    </Button>
+                    {project.liveUrl ? (
+                      <Button
+                        onClick={() => window.open(project.liveUrl, '_blank')}
+                        className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border-none"
+                        size="sm"
+                        data-testid={`button-view-live-${index}`}
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        View Live Site
+                      </Button>
+                    ) : (
+                      <Button
+                        className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white border-none"
+                        size="sm"
+                        data-testid={`button-view-project-${index}`}
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        View Details
+                      </Button>
+                    )}
                     
                     <Button
                       variant="outline"

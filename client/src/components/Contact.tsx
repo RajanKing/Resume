@@ -91,7 +91,7 @@ export function Contact() {
 
   const stats = [
     { label: "Experience", value: "5+ Years" },
-    { label: "Projects", value: "20+" },
+    { label: "Projects", value: "25+" },
     { label: "Specialization", value: "Data Science" },
     { label: "Game Score", value: currentScore.toString() }
   ];
