@@ -10,11 +10,12 @@ export function Experience() {
       location: "Hyderabad, India",
       period: "02/2024 – Present",
       achievements: [
-        "Developed scalable pipeline using Python and BeautifulSoup for content extraction",
-        "Implemented Vertex AI Discovery Search for advanced semantic search capabilities",
-        "Built agentic hosting platform using ADK (Agent Development Kit)",
-        "Converted PySpark code from R, improving performance by 60%",
-        "Created supply chain solution using GPT-3.5 Turbo, GPT-4, and LLaMA 3.1"
+        "Developed scalable pipeline using Python and BeautifulSoup for dynamic content extraction from websites and blogs",
+        "Implemented Vertex AI Discovery Search with semantic search capabilities and relevance boosting optimization",
+        "Architected agentic hosting platform using ADK enabling 'agent-as-a-service' with modular engine design",
+        "Converted and optimized PySpark code from R, achieving 60% performance improvement with Databricks scheduling",
+        "Built supply chain intelligence solution leveraging GPT-3.5 Turbo, GPT-4, and LLaMA 3.1 with autonomous agents",
+        "Synced product content from Contentstack CMS with semantic embeddings for enhanced search effectiveness"
       ],
       color: "from-blue-500 to-cyan-500"
     },

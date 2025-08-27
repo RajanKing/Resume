@@ -11,7 +11,7 @@ export function Projects() {
       description: "Built a unified, multimodal AI platform integrating documents, videos, audio, and data for collaborative discovery, analysis, and automation with LLM-powered chat, RAG pipelines, and agent-driven workflows.",
       image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
       technologies: ["AI", "RAG", "LLM", "Python", "GPT-4", "Gemini"],
-      period: "05/2025 – Present",
+      period: "05/2024 – Present",
       highlights: [
         "Multimodal AI integration",
         "Advanced RAG pipelines",

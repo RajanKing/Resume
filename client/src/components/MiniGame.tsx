@@ -127,9 +127,9 @@ export function MiniGame({ isOpen, onClose }: MiniGameProps) {
       
       // Update player position based on keys
       if (keys['ArrowLeft'] && newState.player.x > 0) newState.player.x -= 5;
-      if (keys['ArrowRight'] && newState.player.x < 380) newState.player.x += 5;
+      if (keys['ArrowRight'] && newState.player.x < canvas.width - newState.player.width) newState.player.x += 5;
       if (keys['ArrowUp'] && newState.player.y > 0) newState.player.y -= 5;
-      if (keys['ArrowDown'] && newState.player.y < 280) newState.player.y += 5;
+      if (keys['ArrowDown'] && newState.player.y < canvas.height - newState.player.height) newState.player.y += 5;
 
       // Update data points
       newState.dataPoints = prev.dataPoints.filter(point => {
@@ -144,7 +144,7 @@ export function MiniGame({ isOpen, onClose }: MiniGameProps) {
           return false; // Remove data point
         }
         
-        return point.y < 300;
+        return point.y < canvas.height;
       });
 
       // Update obstacles
@@ -160,7 +160,7 @@ export function MiniGame({ isOpen, onClose }: MiniGameProps) {
           return false;
         }
         
-        return obstacle.y < 300;
+        return obstacle.y < canvas.height;
       });
 
       return newState;

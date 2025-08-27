@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import resumePdf from '@assets/Rajan-Mani-Tripathi-FlowCV-Resume-20250827_1756307207816.pdf';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -29,15 +30,32 @@ export function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      // Create mailto link with form data
+      const subject = encodeURIComponent(formData.subject);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      );
+      const mailtoLink = `mailto:rajanmanitripathi99@gmail.com?subject=${subject}&body=${body}`;
+      
+      // Open default email client
+      window.open(mailtoLink, '_self');
+      
+      setTimeout(() => {
+        toast({
+          title: "Email Client Opened!",
+          description: "Your default email application should open. Thank you for reaching out!",
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setIsSubmitting(false);
+      }, 1000);
+    } catch (error) {
       toast({
-        title: "Message Sent!",
-        description: "Thank you for reaching out. I'll get back to you soon!",
+        title: "Error",
+        description: "Please try contacting directly at rajanmanitripathi99@gmail.com",
       });
-      setFormData({ name: '', email: '', subject: '', message: '' });
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   const contactInfo = [
@@ -161,6 +179,12 @@ export function Contact() {
                   viewport={{ once: true }}
                 >
                   <Button
+                    onClick={() => {
+                      const link = document.createElement('a');
+                      link.href = resumePdf;
+                      link.download = 'Rajan_Mani_Tripathi_Resume.pdf';
+                      link.click();
+                    }}
                     className="w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white"
                     data-testid="button-download-resume"
                   >

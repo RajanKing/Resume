@@ -24,6 +24,7 @@ export function AnimatedBackground() {
   const [particles, setParticles] = React.useState<Particle[]>([]);
   const [codeSnippets, setCodeSnippets] = React.useState<CodeSnippet[]>([]);
   const [mousePosition, setMousePosition] = React.useState({ x: 0, y: 0 });
+  const [mouseTrail, setMouseTrail] = React.useState<Array<{x: number, y: number, id: string}>>([]);
 
   const codeTexts = [
     'import pandas as pd',
@@ -108,7 +109,30 @@ export function AnimatedBackground() {
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    setMousePosition({ x: e.clientX, y: e.clientY });
+    const newPosition = { x: e.clientX, y: e.clientY };
+    setMousePosition(newPosition);
+    
+    // Add to mouse trail
+    setMouseTrail(prev => {
+      const newTrail = [...prev, { ...newPosition, id: Math.random().toString(36) }];
+      return newTrail.slice(-8); // Keep last 8 positions
+    });
+    
+    // Create particles on mouse move
+    if (Math.random() < 0.3) {
+      setParticles(prev => {
+        const newParticles = [...prev, {
+          id: Math.random().toString(36),
+          x: newPosition.x,
+          y: newPosition.y,
+          size: Math.random() * 6 + 2,
+          speedX: (Math.random() - 0.5) * 4,
+          speedY: (Math.random() - 0.5) * 4,
+          color: Math.random() > 0.5 ? 'primary' : 'accent'
+        }];
+        return newParticles.slice(-25); // Keep max 25 particles
+      });
+    }
   };
 
   return (
@@ -192,8 +216,27 @@ export function AnimatedBackground() {
       ))}
 
       {/* Mouse Trail Effect */}
+      {mouseTrail.map((position, index) => (
+        <motion.div
+          key={position.id}
+          className="absolute w-3 h-3 bg-blue-500/30 dark:bg-cyan-400/30 rounded-full pointer-events-none"
+          style={{
+            left: position.x - 6,
+            top: position.y - 6,
+          }}
+          animate={{
+            scale: [1, 0],
+            opacity: [0.6, 0],
+          }}
+          transition={{
+            duration: 0.8,
+            delay: index * 0.05,
+          }}
+        />
+      ))}
+      
       <motion.div
-        className="absolute w-4 h-4 bg-blue-500/20 dark:bg-cyan-400/20 rounded-full pointer-events-none"
+        className="absolute w-4 h-4 bg-blue-500/40 dark:bg-cyan-400/40 rounded-full pointer-events-none"
         animate={{
           x: mousePosition.x - 8,
           y: mousePosition.y - 8,
